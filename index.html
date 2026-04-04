@@ -29,13 +29,81 @@
             justify-content: center;
             align-items: center;
             z-index: 100;
-            background: radial-gradient(ellipse at center, #1a0a2e 0%, #0a0015 70%);
+            background: radial-gradient(ellipse at 50% 40%, #2a1045 0%, #1a0a2e 40%, #0a0015 80%);
             transition: opacity 1.5s ease;
         }
 
         #intro-screen.hidden {
             opacity: 0;
             pointer-events: none;
+        }
+
+        /* Esquinas decorativas */
+        .corner-decor {
+            position: absolute;
+            width: 120px;
+            height: 120px;
+            opacity: 0.25;
+            z-index: 6;
+            pointer-events: none;
+        }
+        .corner-decor::before, .corner-decor::after {
+            content: '';
+            position: absolute;
+            background: linear-gradient(45deg, #FFD700, #FF69B4);
+            border-radius: 50%;
+        }
+        .corner-decor::before { width: 60px; height: 2px; }
+        .corner-decor::after { width: 2px; height: 60px; }
+
+        .corner-tl { top: 20px; left: 20px; }
+        .corner-tl::before { top: 0; left: 0; }
+        .corner-tl::after { top: 0; left: 0; }
+
+        .corner-tr { top: 20px; right: 20px; }
+        .corner-tr::before { top: 0; right: 0; left: auto; }
+        .corner-tr::after { top: 0; right: 0; left: auto; }
+
+        .corner-bl { bottom: 20px; left: 20px; }
+        .corner-bl::before { bottom: 0; left: 0; top: auto; }
+        .corner-bl::after { bottom: 0; left: 0; top: auto; }
+
+        .corner-br { bottom: 20px; right: 20px; }
+        .corner-br::before { bottom: 0; right: 0; top: auto; left: auto; }
+        .corner-br::after { bottom: 0; right: 0; top: auto; left: auto; }
+
+        /* Adorno floral en esquinas */
+        .corner-flower {
+            position: absolute;
+            font-size: 28px;
+            opacity: 0;
+            animation: cornerFadeIn 2s 0.5s forwards;
+            z-index: 6;
+            pointer-events: none;
+            filter: drop-shadow(0 0 8px rgba(255, 215, 0, 0.5));
+        }
+        @keyframes cornerFadeIn {
+            to { opacity: 0.4; }
+        }
+        .cf-tl { top: 25px; left: 25px; }
+        .cf-tr { top: 25px; right: 25px; }
+        .cf-bl { bottom: 25px; left: 25px; }
+        .cf-br { bottom: 25px; right: 25px; }
+
+        /* Linea decorativa de esquina */
+        .edge-line {
+            position: absolute;
+            background: linear-gradient(90deg, transparent, rgba(255, 215, 0, 0.15), transparent);
+            z-index: 6;
+            pointer-events: none;
+        }
+        .edge-top { top: 55px; left: 10%; width: 80%; height: 1px; }
+        .edge-bottom { bottom: 55px; left: 10%; width: 80%; height: 1px; }
+        .edge-left { left: 55px; top: 10%; width: 1px; height: 80%;
+            background: linear-gradient(180deg, transparent, rgba(255, 215, 0, 0.15), transparent);
+        }
+        .edge-right { right: 55px; top: 10%; width: 1px; height: 80%;
+            background: linear-gradient(180deg, transparent, rgba(255, 215, 0, 0.15), transparent);
         }
 
         /* Particulas de fondo en intro */
@@ -54,22 +122,68 @@
             100% { opacity: 0; transform: translateY(-200px) scale(1); }
         }
 
+        /* Petalos cayendo */
+        .falling-petal {
+            position: absolute;
+            width: 12px;
+            height: 12px;
+            background: radial-gradient(ellipse, #FFD700, #DAA520);
+            border-radius: 50% 0 50% 0;
+            opacity: 0;
+            z-index: 4;
+            pointer-events: none;
+            animation: petalFall linear infinite;
+        }
+        @keyframes petalFall {
+            0% { opacity: 0; transform: translateY(-20px) rotate(0deg) translateX(0); }
+            10% { opacity: 0.7; }
+            90% { opacity: 0.5; }
+            100% { opacity: 0; transform: translateY(calc(100vh + 20px)) rotate(360deg) translateX(80px); }
+        }
+
+        /* Anillo brillante alrededor del boton */
+        .btn-ring {
+            position: absolute;
+            border-radius: 55px;
+            pointer-events: none;
+            z-index: 9;
+        }
+        .btn-ring-outer {
+            padding: 8px;
+            border: 1px solid rgba(255, 105, 180, 0.2);
+            animation: ringPulse 3s ease-in-out infinite;
+        }
+        .btn-ring-glow {
+            padding: 16px;
+            border: 1px solid rgba(255, 215, 0, 0.1);
+            animation: ringPulse 3s 1.5s ease-in-out infinite;
+        }
+        @keyframes ringPulse {
+            0%, 100% { opacity: 0.3; transform: scale(1); }
+            50% { opacity: 0.8; transform: scale(1.03); }
+        }
+
+        /* Boton principal */
         #message-btn {
-            padding: 25px 50px;
+            padding: 28px 55px;
             font-family: 'Dancing Script', cursive;
-            font-size: 28px;
+            font-size: 38px;
             font-weight: 700;
             color: #FFD700;
-            background: transparent;
-            border: 2px solid #FFD700;
-            border-radius: 50px;
+            letter-spacing: 1.5px;
+            background: linear-gradient(135deg, rgba(255, 215, 0, 0.05), rgba(255, 105, 180, 0.05));
+            border: 2px solid transparent;
+            border-image: linear-gradient(135deg, #FFD700, #FF69B4, #FFD700) 1;
+            border-radius: 0px; /* border-image no soporta radius, usamos outline */
             cursor: pointer;
             transition: all 0.6s ease;
-            text-shadow: 0 0 20px rgba(255, 215, 0, 0.5);
-            box-shadow: 0 0 30px rgba(255, 215, 0, 0.15),
-                        inset 0 0 30px rgba(255, 215, 0, 0.05);
+            text-shadow: 0 0 25px rgba(255, 215, 0, 0.6),
+                         0 0 50px rgba(255, 215, 0, 0.2);
+            box-shadow: 0 0 40px rgba(255, 215, 0, 0.12),
+                        0 0 80px rgba(255, 105, 180, 0.08),
+                        inset 0 0 30px rgba(255, 215, 0, 0.03);
             max-width: 85vw;
-            min-height: 80px;
+            min-height: 85px;
             display: flex;
             align-items: center;
             justify-content: center;
@@ -78,11 +192,34 @@
             z-index: 10;
         }
 
+        /* Borde redondeado con gradiente (workaround) */
+        .btn-wrapper {
+            position: relative;
+            border-radius: 50px;
+            padding: 2px;
+            background: linear-gradient(135deg, #FFD700, #FF69B4, #FFD700, #FF69B4);
+            background-size: 300% 300%;
+            animation: borderShift 4s ease infinite;
+            z-index: 10;
+        }
+        @keyframes borderShift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+        .btn-wrapper #message-btn {
+            border: none;
+            border-image: none;
+            border-radius: 48px;
+            background: linear-gradient(135deg, rgba(26, 10, 46, 0.95), rgba(10, 0, 21, 0.95));
+        }
+
         #message-btn:hover {
-            background: rgba(255, 215, 0, 0.1);
-            box-shadow: 0 0 50px rgba(255, 215, 0, 0.3),
-                        inset 0 0 50px rgba(255, 215, 0, 0.1);
-            transform: scale(1.05);
+            background: linear-gradient(135deg, rgba(255, 215, 0, 0.08), rgba(255, 105, 180, 0.06)) !important;
+            box-shadow: 0 0 60px rgba(255, 215, 0, 0.25),
+                        0 0 100px rgba(255, 105, 180, 0.15),
+                        inset 0 0 40px rgba(255, 215, 0, 0.05);
+            transform: scale(1.04);
         }
 
         #message-btn:active {
@@ -99,6 +236,25 @@
             100% { opacity: 1; transform: scale(1); }
         }
 
+        /* Toca aqui - indicador */
+        .tap-hint {
+            position: absolute;
+            bottom: -40px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-family: 'Dancing Script', cursive;
+            font-size: 16px;
+            color: rgba(255, 236, 139, 0.5);
+            animation: hintPulse 2s ease-in-out infinite;
+            z-index: 10;
+            pointer-events: none;
+            white-space: nowrap;
+        }
+        @keyframes hintPulse {
+            0%, 100% { opacity: 0.3; }
+            50% { opacity: 0.7; }
+        }
+
         /* Corazones flotantes decorativos */
         .floating-heart {
             position: absolute;
@@ -113,6 +269,21 @@
             0% { opacity: 0; transform: translateY(0) rotate(0deg) scale(0); }
             30% { opacity: 0.6; }
             100% { opacity: 0; transform: translateY(-300px) rotate(45deg) scale(1.5); }
+        }
+
+        /* Estrellas titilantes de fondo intro */
+        .intro-star {
+            position: absolute;
+            width: 2px; height: 2px;
+            background: #fff;
+            border-radius: 50%;
+            animation: twinkle 3s ease-in-out infinite;
+            z-index: 3;
+            pointer-events: none;
+        }
+        @keyframes twinkle {
+            0%, 100% { opacity: 0.1; transform: scale(1); }
+            50% { opacity: 0.9; transform: scale(1.5); }
         }
 
         /* --- Pantalla de animacion de flores --- */
@@ -199,13 +370,442 @@
         }
 
         #love-msg.show { opacity: 1; }
+
+        /* --- Botones sobre el pasto --- */
+        .flower-buttons {
+            position: fixed;
+            bottom: 10vh;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 70;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 12px;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.8s ease;
+        }
+        .flower-buttons.show {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        .flower-action-btn {
+            padding: 16px 60px;
+            font-family: 'Dancing Script', cursive;
+            font-size: clamp(18px, 3.5vw, 24px);
+            font-weight: 700;
+            color: #FFD700;
+            background: rgba(10, 0, 20, 0.75);
+            border: 2px solid rgba(255, 215, 0, 0.5);
+            border-radius: 30px;
+            cursor: pointer;
+            text-shadow: 0 0 15px rgba(255, 215, 0, 0.5);
+            box-shadow: 0 0 25px rgba(255, 215, 0, 0.15),
+                        0 0 50px rgba(255, 105, 180, 0.1);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            transition: all 0.4s ease;
+            min-width: 280px;
+            text-align: center;
+        }
+        .flower-action-btn:hover {
+            background: rgba(255, 215, 0, 0.12);
+            box-shadow: 0 0 40px rgba(255, 215, 0, 0.3),
+                        0 0 70px rgba(255, 105, 180, 0.15);
+            transform: scale(1.05);
+        }
+        .flower-action-btn:active { transform: scale(0.97); }
+
+        #music-btn {
+            border-color: rgba(255, 105, 180, 0.5);
+            color: #FF69B4;
+            text-shadow: 0 0 15px rgba(255, 105, 180, 0.5);
+        }
+        #music-btn:hover {
+            box-shadow: 0 0 40px rgba(255, 105, 180, 0.3);
+        }
+        #music-btn.playing {
+            animation: musicPulse 1.5s ease-in-out infinite;
+        }
+        @keyframes musicPulse {
+            0%, 100% { box-shadow: 0 0 25px rgba(255, 105, 180, 0.2); }
+            50% { box-shadow: 0 0 50px rgba(255, 105, 180, 0.4), 0 0 80px rgba(255, 215, 0, 0.2); }
+        }
+
+        /* --- Promesas flotantes --- */
+        .floating-promise {
+            position: fixed;
+            z-index: 62;
+            font-family: 'Dancing Script', cursive;
+            font-size: clamp(14px, 2.5vw, 20px);
+            color: #FFEC8B;
+            text-shadow: 0 0 15px rgba(255, 236, 139, 0.6);
+            pointer-events: none;
+            opacity: 0;
+            white-space: nowrap;
+        }
+
+        /* --- Carta secreta --- */
+        #carta-screen {
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            z-index: 250;
+            background: rgba(5, 0, 15, 0.92);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            overflow-y: auto;
+        }
+        #carta-screen.visible {
+            display: flex;
+        }
+        .carta-container {
+            background: linear-gradient(145deg, #fdf6e3, #fef9ef);
+            border-radius: 4px;
+            padding: 40px 35px;
+            max-width: 550px;
+            width: 90%;
+            max-height: 85vh;
+            overflow-y: auto;
+            box-shadow: 0 10px 60px rgba(0,0,0,0.5),
+                        0 0 80px rgba(255, 215, 0, 0.1),
+                        inset 0 0 80px rgba(139, 69, 19, 0.05);
+            position: relative;
+            transform: rotate(-1deg);
+        }
+        .carta-container::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            background: repeating-linear-gradient(
+                transparent, transparent 28px, rgba(180, 200, 220, 0.3) 28px, rgba(180, 200, 220, 0.3) 29px
+            );
+            pointer-events: none;
+        }
+        .carta-fecha {
+            font-family: 'Dancing Script', cursive;
+            font-size: 14px;
+            color: #999;
+            text-align: right;
+            margin-bottom: 20px;
+        }
+        .carta-saludo {
+            font-family: 'Dancing Script', cursive;
+            font-size: clamp(22px, 5vw, 32px);
+            color: #8B4513;
+            margin-bottom: 15px;
+        }
+        .carta-body {
+            font-family: 'Dancing Script', cursive;
+            font-size: clamp(16px, 3.5vw, 20px);
+            color: #5a3e2b;
+            line-height: 29px;
+            white-space: pre-wrap;
+        }
+        .carta-firma {
+            font-family: 'Dancing Script', cursive;
+            font-size: clamp(18px, 4vw, 24px);
+            color: #8B4513;
+            text-align: right;
+            margin-top: 25px;
+        }
+        .carta-close {
+            position: fixed;
+            top: 20px;
+            right: 25px;
+            font-size: 32px;
+            color: #FFD700;
+            background: rgba(10, 0, 20, 0.6);
+            border: 1px solid rgba(255, 215, 0, 0.3);
+            border-radius: 50%;
+            width: 45px;
+            height: 45px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            z-index: 260;
+            transition: all 0.3s ease;
+            font-family: sans-serif;
+        }
+        .carta-close:hover { transform: scale(1.2); opacity: 1; }
+
+        /* Indicador secreto en girasol */
+        .secret-flower-hint {
+            position: fixed;
+            z-index: 65;
+            pointer-events: auto;
+            cursor: pointer;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: transparent;
+            opacity: 0;
+            transition: opacity 1s ease;
+        }
+        .secret-flower-hint.show { opacity: 1; }
+        .secret-flower-hint:hover {
+            background: rgba(255, 215, 0, 0.1);
+            box-shadow: 0 0 30px rgba(255, 215, 0, 0.3);
+        }
+
+        @media (max-width: 600px) {
+            .flower-action-btn { padding: 14px 40px; min-width: 230px; }
+            .carta-container { padding: 30px 25px; }
+        }
+
+        /* --- Contador de dias --- */
+        #day-counter {
+            position: fixed;
+            top: 28vh;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 65;
+            text-align: center;
+            pointer-events: none;
+            opacity: 0;
+            transition: opacity 2s ease;
+        }
+        #day-counter.show { opacity: 1; }
+        #day-counter .counter-number {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(36px, 8vw, 64px);
+            color: #FFD700;
+            text-shadow: 0 0 30px rgba(255, 215, 0, 0.5),
+                         0 0 60px rgba(255, 215, 0, 0.2);
+            font-weight: 700;
+            font-style: italic;
+            line-height: 1;
+        }
+        #day-counter .counter-label {
+            font-family: 'Dancing Script', cursive;
+            font-size: clamp(14px, 3vw, 20px);
+            color: #FFEC8B;
+            text-shadow: 0 0 15px rgba(255, 236, 139, 0.4);
+            margin-top: 4px;
+        }
+
+        /* --- PANTALLA RECUERDOS (collage) --- */
+        #recuerdos-screen {
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            z-index: 200;
+            background: radial-gradient(ellipse at center, #1e0a3a 0%, #0a0015 70%);
+            display: none;
+            overflow-y: auto;
+            overflow-x: hidden;
+        }
+        #recuerdos-screen.visible { display: block; }
+
+        /* Particulas de fondo en recuerdos */
+        #recuerdos-particles {
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            pointer-events: none;
+            z-index: 201;
+        }
+        .r-particle {
+            position: absolute;
+            width: 3px; height: 3px;
+            background: #FF69B4;
+            border-radius: 50%;
+            opacity: 0;
+            animation: rFloat 5s infinite;
+        }
+        @keyframes rFloat {
+            0% { opacity: 0; transform: translateY(0) scale(0); }
+            40% { opacity: 0.6; }
+            100% { opacity: 0; transform: translateY(-250px) scale(1.2); }
+        }
+
+        /* Titulo de recuerdos */
+        .recuerdos-header {
+            text-align: center;
+            padding: 40px 20px 20px;
+            position: relative;
+            z-index: 202;
+        }
+        .recuerdos-title {
+            font-family: 'Dancing Script', cursive;
+            font-size: clamp(28px, 7vw, 52px);
+            color: #FF69B4;
+            text-shadow: 0 0 35px rgba(255, 105, 180, 0.6);
+            opacity: 0;
+            transform: translateY(30px);
+            animation: slideUp 1s 0.3s forwards;
+        }
+        .recuerdos-sub {
+            font-family: 'Dancing Script', cursive;
+            font-size: clamp(14px, 3.5vw, 22px);
+            color: #FFEC8B;
+            opacity: 0;
+            transform: translateY(20px);
+            animation: slideUp 1s 0.8s forwards;
+            margin-top: 8px;
+        }
+        @keyframes slideUp {
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Collage container */
+        .collage {
+            position: relative;
+            width: 90%;
+            max-width: 1100px;
+            margin: 20px auto 100px;
+            min-height: 80vh;
+            z-index: 202;
+        }
+
+        /* Cada foto estilo polaroid/pegada */
+        .collage-photo {
+            position: absolute;
+            background: #fff;
+            padding: 8px 8px 35px 8px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.5), 0 0 30px rgba(255, 105, 180, 0.1);
+            cursor: pointer;
+            opacity: 0;
+            transform: scale(0.3) rotate(0deg);
+            transition: transform 0.4s ease, box-shadow 0.4s ease, z-index 0s;
+        }
+        .collage-photo.landed {
+            opacity: 1;
+        }
+        .collage-photo:hover {
+            transform: scale(1.08) rotate(0deg) !important;
+            box-shadow: 0 8px 40px rgba(0,0,0,0.6), 0 0 50px rgba(255, 215, 0, 0.3);
+            z-index: 250 !important;
+        }
+        .collage-photo img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+        .collage-photo .photo-caption {
+            position: absolute;
+            bottom: 6px;
+            left: 0;
+            width: 100%;
+            text-align: center;
+            font-family: 'Dancing Script', cursive;
+            font-size: clamp(11px, 2vw, 15px);
+            color: #555;
+        }
+
+        /* Placeholder foto */
+        .photo-placeholder {
+            width: 100%;
+            aspect-ratio: 4/3;
+            background: linear-gradient(135deg, #f0e6ff 0%, #ffe6f0 50%, #fff5e6 100%);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            color: #c9a0dc;
+            font-size: 36px;
+        }
+        .photo-placeholder span {
+            font-size: 12px;
+            font-family: 'Dancing Script', cursive;
+            color: #b088c0;
+            margin-top: 5px;
+        }
+
+        /* Boton volver */
+        #back-btn {
+            position: fixed;
+            bottom: 25px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 210;
+            padding: 14px 35px;
+            font-family: 'Dancing Script', cursive;
+            font-size: clamp(16px, 3vw, 22px);
+            font-weight: 700;
+            color: #FFD700;
+            background: rgba(10, 0, 20, 0.8);
+            border: 1.5px solid rgba(255, 215, 0, 0.4);
+            border-radius: 30px;
+            cursor: pointer;
+            text-shadow: 0 0 15px rgba(255, 215, 0, 0.4);
+            box-shadow: 0 0 25px rgba(255, 215, 0, 0.15);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            transition: all 0.4s ease;
+            display: none;
+        }
+        #back-btn.show { display: block; }
+        #back-btn:hover {
+            background: rgba(255, 215, 0, 0.12);
+            box-shadow: 0 0 40px rgba(255, 215, 0, 0.3);
+        }
+
+        /* Lightbox */
+        #lightbox {
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            z-index: 300;
+            background: rgba(0, 0, 0, 0.93);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.4s ease;
+            cursor: pointer;
+        }
+        #lightbox.open { opacity: 1; pointer-events: auto; }
+        #lightbox img {
+            max-width: 90vw;
+            max-height: 80vh;
+            object-fit: contain;
+            border-radius: 6px;
+            box-shadow: 0 0 50px rgba(255, 215, 0, 0.2);
+        }
+        #lb-caption {
+            margin-top: 15px;
+            font-family: 'Dancing Script', cursive;
+            font-size: clamp(16px, 3vw, 24px);
+            color: #FFEC8B;
+            text-shadow: 0 0 15px rgba(0, 0, 0, 0.8);
+        }
+
+        @media (max-width: 600px) {
+            #recuerdos-btn { top: 12px; right: 12px; padding: 10px 20px; }
+            .collage-photo { padding: 5px 5px 25px 5px; }
+            #back-btn { bottom: 15px; padding: 12px 25px; }
+        }
     </style>
 </head>
 <body>
 
     <!-- Pantalla de introduccion con boton -->
     <div id="intro-screen">
-        <button id="message-btn" onclick="nextMessage()">Hola mi amor</button>
+        <!-- Esquinas decorativas -->
+        <div class="corner-flower cf-tl">&#10047;</div>
+        <div class="corner-flower cf-tr">&#10047;</div>
+        <div class="corner-flower cf-bl">&#10047;</div>
+        <div class="corner-flower cf-br">&#10047;</div>
+        <div class="edge-line edge-top"></div>
+        <div class="edge-line edge-bottom"></div>
+        <div class="edge-line edge-left"></div>
+        <div class="edge-line edge-right"></div>
+
+        <!-- Boton con borde gradiente -->
+        <div class="btn-wrapper">
+            <button id="message-btn" onclick="nextMessage()">Hola Mi Amor</button>
+        </div>
+        <div class="tap-hint">~ toca para continuar ~</div>
     </div>
 
     <!-- Pantalla de flores -->
@@ -219,8 +819,79 @@
         <div id="subtitle-text">para ti mi amor</div>
         <div id="name-text">Alejandra</div>
     </div>
+
+    <!-- Contador de dias -->
+    <div id="day-counter">
+        <div class="counter-number" id="counter-num"></div>
+        <div class="counter-label">días amándote</div>
+    </div>
     <div id="bottom-text">
         <div id="love-msg">Cada flor representa lo mucho que te quiero... Te amo</div>
+    </div>
+
+    <!-- Botones sobre el pasto -->
+    <div class="flower-buttons" id="flower-buttons">
+        <button class="flower-action-btn" id="recuerdos-btn" onclick="goToRecuerdos()">&#10084; Recuerdos</button>
+        <button class="flower-action-btn" id="music-btn" onclick="toggleMusic()">&#9835; Reproducir Nuestra Canción</button>
+    </div>
+
+    <!-- Zona clickeable del girasol secreto (carta) -->
+    <div class="secret-flower-hint" id="secret-flower" onclick="openCarta()"></div>
+
+    <!-- Carta secreta -->
+    <div id="carta-screen">
+        <button class="carta-close" onclick="closeCarta()">&times;</button>
+        <div class="carta-container">
+            <div class="carta-fecha" id="carta-fecha"></div>
+            <div class="carta-saludo">Hola Chiquitita,</div>
+            <div class="carta-body">Esta es la primera carta que te escribo, la verdad me tardé mucho, pero aquí está, la verdad estoy muy feliz de haberte conocido, desde el primer día fuiste alguien que me movió muchas emociones, me enamoraste en todo sentido de la palabra, y no hay nada que me haga más feliz de tenerte en mi vida y poder generarte lo mismo a ti.
+
+Desde que nos conocimos vivimos tantas cosas que ya no sé lo que es una vida sin ti, y lo único que quiero es vivir el resto junto a ti.
+
+Disfruto de tus buenos días cada mañana, y de tus buenas noches antes de dormir.
+Disfruto de tus llamadas imprevistas y mensajes extrañándome.
+Disfruto de cada salida que tenemos y me duele cada despedida.
+Disfruto ver tu sonrisa, tus enojos, tus celos, y todas tus emociones.
+Disfruto cada comida que me preparas y cada cosa que me haces.
+Disfruto la alegría que proyectas cada vez que te doy flores.
+Disfruto cada vez que exclamas que soy tu marido, tu hombre.
+Disfruto cada vez que hablamos de nuestro futuro y nuestra vida.
+Disfruto cada encuentro apasionante que tenemos.
+Y más que nada como dije en un inicio...
+
+Disfruto tenerte en mi vida.
+
+Y aunque el camino sea difícil, o los miedos nos dejen días duros, tú eres mi farolsito de luz que me deja ver un mañana mejor, me vuelve mejor hombre y me enseña cosas nuevas sobre mí y sobre la vida cada día.
+
+Siempre te amaré Alejandra.</div>
+            <div class="carta-firma">Atentamente,<br>Sebastián &#10084;</div>
+        </div>
+    </div>
+
+    <!-- PANTALLA RECUERDOS (collage completo) -->
+    <div id="recuerdos-screen">
+        <div id="recuerdos-particles"></div>
+        <div class="recuerdos-header">
+            <div class="recuerdos-title">Nuestros Recuerdos</div>
+            <div class="recuerdos-sub">Los momentos que guardo en mi corazón</div>
+        </div>
+        <div class="collage" id="collage">
+            <!--
+                PARA AGREGAR TUS FOTOS:
+                1. Crea carpeta "fotos/" junto a index.html
+                2. Agrega tus fotos ahi
+                3. Edita el array "recuerdos" en el JavaScript de abajo
+            -->
+        </div>
+    </div>
+
+    <!-- Boton volver a flores -->
+    <button id="back-btn" onclick="goToFlores()">&#10048; Volver a las flores</button>
+
+    <!-- Lightbox -->
+    <div id="lightbox" onclick="closeLightbox()">
+        <img id="lb-img" src="" alt="">
+        <div id="lb-caption"></div>
     </div>
 
     <script>
@@ -228,13 +899,11 @@
     //  SECCION 1: INTRO CON MENSAJES
     // =============================================
     const messages = [
-        "Hola mi amor",
-        "Sé que no son físicas y te encantan",
-        "Pero al ser este el caso me gustaría",
-        "Darles mi toque personal",
-        "Esto nunca se marchitará",
-        "Te amo mucho",
-        "Estas son para ti..."
+        "Hola Mi Amor",
+        "Bienvenida a Tus Flores Amarillas",
+        "Y Nuestro Lugar de Recuerdos",
+        "Donde Primero Debes Recordar...",
+        "Que Te Amo \u2764",
     ];
 
     let currentMsg = 0;
@@ -243,24 +912,62 @@
     // Crear particulas decorativas en intro
     function createIntroParticles() {
         const screen = document.getElementById('intro-screen');
-        for (let i = 0; i < 30; i++) {
+
+        // Estrellas titilantes de fondo
+        for (let i = 0; i < 50; i++) {
+            const s = document.createElement('div');
+            s.className = 'intro-star';
+            s.style.left = Math.random() * 100 + '%';
+            s.style.top = Math.random() * 100 + '%';
+            s.style.animationDelay = Math.random() * 3 + 's';
+            s.style.animationDuration = (2 + Math.random() * 4) + 's';
+            s.style.width = (1 + Math.random() * 2.5) + 'px';
+            s.style.height = s.style.width;
+            screen.appendChild(s);
+        }
+
+        // Particulas doradas subiendo
+        for (let i = 0; i < 35; i++) {
             const p = document.createElement('div');
             p.className = 'intro-particle';
             p.style.left = Math.random() * 100 + '%';
-            p.style.top = (50 + Math.random() * 50) + '%';
-            p.style.animationDelay = Math.random() * 4 + 's';
-            p.style.animationDuration = (3 + Math.random() * 3) + 's';
+            p.style.top = (40 + Math.random() * 55) + '%';
+            p.style.animationDelay = Math.random() * 5 + 's';
+            p.style.animationDuration = (3 + Math.random() * 4) + 's';
+            p.style.background = ['#FFD700', '#FFEC8B', '#FF69B4'][Math.floor(Math.random() * 3)];
             screen.appendChild(p);
         }
+
+        // Petalos cayendo suavemente
+        for (let i = 0; i < 12; i++) {
+            const petal = document.createElement('div');
+            petal.className = 'falling-petal';
+            petal.style.left = Math.random() * 100 + '%';
+            petal.style.top = '-20px';
+            petal.style.animationDelay = Math.random() * 8 + 's';
+            petal.style.animationDuration = (6 + Math.random() * 6) + 's';
+            petal.style.width = (8 + Math.random() * 8) + 'px';
+            petal.style.height = petal.style.width;
+            const colors = [
+                'radial-gradient(ellipse, #FFD700, #DAA520)',
+                'radial-gradient(ellipse, #FF69B4, #FF1493)',
+                'radial-gradient(ellipse, #FFEC8B, #FFD700)'
+            ];
+            petal.style.background = colors[Math.floor(Math.random() * 3)];
+            screen.appendChild(petal);
+        }
+
         // Corazones flotantes
-        for (let i = 0; i < 8; i++) {
+        for (let i = 0; i < 12; i++) {
             const h = document.createElement('div');
             h.className = 'floating-heart';
-            h.innerHTML = '♥';
-            h.style.left = (10 + Math.random() * 80) + '%';
-            h.style.top = (60 + Math.random() * 30) + '%';
-            h.style.animationDelay = Math.random() * 6 + 's';
-            h.style.fontSize = (15 + Math.random() * 20) + 'px';
+            h.innerHTML = ['♥', '♡', '❤'][Math.floor(Math.random() * 3)];
+            h.style.left = (5 + Math.random() * 90) + '%';
+            h.style.top = (50 + Math.random() * 40) + '%';
+            h.style.animationDelay = Math.random() * 8 + 's';
+            h.style.animationDuration = (5 + Math.random() * 4) + 's';
+            h.style.fontSize = (14 + Math.random() * 24) + 'px';
+            h.style.color = ['#FF69B4', '#FFD700', '#FF1493', '#FFB6C1'][Math.floor(Math.random() * 4)];
             screen.appendChild(h);
         }
     }
@@ -283,10 +990,10 @@
             btn.textContent = messages[currentMsg];
 
             // Ajustar tamano si el texto es largo
-            if (messages[currentMsg].length > 30) {
-                btn.style.fontSize = '22px';
-            } else {
+            if (messages[currentMsg].length > 35) {
                 btn.style.fontSize = '28px';
+            } else {
+                btn.style.fontSize = '36px';
             }
 
             btn.classList.remove('fade');
@@ -346,6 +1053,20 @@
         setTimeout(() => document.getElementById('subtitle-text').classList.add('show'), 3500);
         setTimeout(() => document.getElementById('name-text').classList.add('show'), 5000);
         setTimeout(() => document.getElementById('love-msg').classList.add('show'), 7000);
+        setTimeout(() => {
+            document.getElementById('flower-buttons').classList.add('show');
+            positionSecretFlower();
+            startFloatingPromises();
+        }, 9000);
+
+        // Contador de dias desde 1 de agosto 2025
+        setTimeout(() => {
+            const start = new Date(2025, 7, 1); // agosto = mes 7 (0-indexed)
+            const now = new Date();
+            const days = Math.floor((now - start) / (1000 * 60 * 60 * 24));
+            document.getElementById('counter-num').textContent = days;
+            document.getElementById('day-counter').classList.add('show');
+        }, 6000);
 
         animate();
     }
@@ -798,6 +1519,83 @@
         });
     }
 
+    // --- Girasoles esparcidos dentro del pasto ---
+    // Generar posiciones una sola vez con distribucion natural
+    let fieldFlowersCache = null;
+    function getFieldFlowers(groundY) {
+        if (fieldFlowersCache) return fieldFlowersCache;
+
+        fieldFlowersCache = [];
+        // Zona del boton de recuerdos (centro-abajo) - evitar este espacio
+        const btnCenterX = W * 0.5;
+        const btnCenterY = H * 0.88;
+        const btnSafeRadius = 120;
+
+        // Generar flores con posiciones irregulares usando numeros primos
+        const primes = [2,3,5,7,11,13,17,19,23,29,31,37,41,43,47,53,59,61,67,71];
+        for (let i = 0; i < 45; i++) {
+            const px = ((i * 137.508 + primes[i % 20] * 17.3) % 97) / 97;
+            const py = ((i * 59.47 + primes[(i + 7) % 20] * 31.7) % 89) / 89;
+            const x = W * (0.03 + px * 0.94);
+            const y = groundY + 18 + py * (H - groundY - 45);
+
+            // Saltar si esta en la zona del boton
+            const dx = x - btnCenterX;
+            const dy = y - btnCenterY;
+            if (Math.sqrt(dx*dx + dy*dy) < btnSafeRadius) continue;
+
+            fieldFlowersCache.push({
+                x: x,
+                y: y,
+                size: 0.4 + ((i * 13) % 7) * 0.1,
+                stemH: 10 + ((i * 17) % 11) * 3,
+                phase: i * 2.37 // fase unica para movimiento
+            });
+        }
+        return fieldFlowersCache;
+    }
+
+    function drawFieldFlowers(groundY, progress) {
+        if (progress <= 0) return;
+        const p = Math.min(progress, 1);
+        const flowers = getFieldFlowers(groundY);
+
+        flowers.forEach((f, i) => {
+            const sway = Math.sin(animationTime * 0.35 + f.phase) * 2.5;
+
+            // Tallito
+            ctx.strokeStyle = '#1a6e1a';
+            ctx.lineWidth = 1.2;
+            ctx.beginPath();
+            ctx.moveTo(f.x, f.y);
+            ctx.lineTo(f.x + sway, f.y - f.stemH * p);
+            ctx.stroke();
+
+            if (p > 0.4) {
+                const fp = Math.min((p - 0.4) / 0.6, 1);
+                const fy = f.y - f.stemH * p;
+                const fx = f.x + sway;
+                const petalSize = 4 * f.size * fp;
+
+                for (let j = 0; j < 6; j++) {
+                    const a = (j / 6) * Math.PI * 2 + f.phase * 0.1;
+                    ctx.fillStyle = j % 2 === 0 ? '#FFD700' : '#DAA520';
+                    ctx.beginPath();
+                    ctx.ellipse(
+                        fx + Math.cos(a) * petalSize * 1.5,
+                        fy + Math.sin(a) * petalSize * 1.5,
+                        petalSize, petalSize * 0.5, a, 0, Math.PI * 2
+                    );
+                    ctx.fill();
+                }
+                ctx.beginPath();
+                ctx.arc(fx, fy, petalSize * 0.6, 0, Math.PI * 2);
+                ctx.fillStyle = '#8B4513';
+                ctx.fill();
+            }
+        });
+    }
+
     // =============================================
     //  DATOS DE FLORES Y ANIMACION PRINCIPAL
     // =============================================
@@ -807,7 +1605,7 @@
         { xR: 0.08, stemTopR: 0.38, size: 0.75, petals: 10, delay: 0 },
         { xR: 0.20, stemTopR: 0.30, size: 0.95, petals: 10, delay: 0.6 },
         { xR: 0.35, stemTopR: 0.25, size: 1.1,  petals: 12, delay: 1.2 },
-        { xR: 0.50, stemTopR: 0.30, size: 0.9,  petals: 10, delay: 1.8 },
+        { xR: 0.50, stemTopR: 0.42, size: 0.9,  petals: 10, delay: 1.8 },
         { xR: 0.65, stemTopR: 0.25, size: 1.1,  petals: 12, delay: 2.4 },
         { xR: 0.80, stemTopR: 0.30, size: 0.95, petals: 10, delay: 3.0 },
         { xR: 0.92, stemTopR: 0.38, size: 0.75, petals: 10, delay: 3.5 },
@@ -829,8 +1627,11 @@
         // Progreso global (segundos desde inicio)
         const globalProgress = animationTime;
 
-        // Girasoles de fondo
+        // Girasoles de fondo (sobre la linea del suelo)
         drawSmallBackgroundFlowers(groundY, Math.min(globalProgress / 3, 1));
+
+        // Girasoles esparcidos dentro del campo de pasto
+        drawFieldFlowers(groundY, Math.min(globalProgress / 4, 1));
 
         // Dibujar cada flor con animacion
         flowerDefs.forEach(f => {
@@ -870,6 +1671,274 @@
         }
 
         requestAnimationFrame(animate);
+    }
+
+    // =============================================
+    //  SECCION 3: RECUERDOS (COLLAGE PANTALLA)
+    // =============================================
+
+    /*
+        EDITA ESTE ARRAY CON TUS FOTOS REALES:
+        { src: 'fotos/nombre.jpg', caption: 'Texto debajo' }
+        Cuando no tengas fotos aun, usa placeholder (sin src).
+    */
+    const recuerdos = [
+        { src: 'Recuerdos/20251231_231459.jpg', caption: 'Fin de año juntos' },
+        { src: 'Recuerdos/IMG_20260212_235614.jpg', caption: 'Un momento especial' },
+        { src: 'Recuerdos/IMG_20260214_001211.jpg', caption: 'San Valentín' },
+        { src: 'Recuerdos/IMG_20260214_180453.jpg', caption: 'Ese día tan bonito' },
+        { src: 'Recuerdos/IMG_20260216_195629.jpg', caption: 'Siempre juntos' },
+        { src: 'Recuerdos/IMG_20260221_184940.jpg', caption: 'Aventuras contigo' },
+        { src: 'Recuerdos/IMG_20260222_224549.jpg', caption: 'Mi persona favorita' },
+    ];
+
+    // Posiciones aleatorias estilo collage desordenado
+    function generateCollagePositions(count, containerW, containerH) {
+        const positions = [];
+        const photoW = Math.min(220, containerW * 0.28);
+        const cols = Math.ceil(Math.sqrt(count * (containerW / containerH)));
+        const rows = Math.ceil(count / cols);
+        const cellW = containerW / cols;
+        const cellH = containerH / rows;
+
+        for (let i = 0; i < count; i++) {
+            const col = i % cols;
+            const row = Math.floor(i / cols);
+            const x = col * cellW + (Math.random() * 0.5 - 0.1) * cellW;
+            const y = row * cellH + (Math.random() * 0.4 - 0.1) * cellH;
+            const rot = (Math.random() - 0.5) * 24; // -12 a 12 grados
+            positions.push({
+                left: Math.max(0, Math.min(x, containerW - photoW)),
+                top: y,
+                rotation: rot,
+                width: photoW + (Math.random() - 0.5) * 40,
+                zIndex: 205 + Math.floor(Math.random() * 10)
+            });
+        }
+        return positions;
+    }
+
+    let collageBuilt = false;
+
+    function buildCollage() {
+        if (collageBuilt) return;
+        collageBuilt = true;
+
+        const collage = document.getElementById('collage');
+        const containerW = collage.offsetWidth;
+        const rows = Math.ceil(recuerdos.length / 3);
+        const estimatedH = rows * 280;
+        collage.style.minHeight = estimatedH + 'px';
+        const positions = generateCollagePositions(recuerdos.length, containerW, estimatedH);
+
+        recuerdos.forEach((r, i) => {
+            const div = document.createElement('div');
+            div.className = 'collage-photo';
+            div.style.width = positions[i].width + 'px';
+            div.style.left = positions[i].left + 'px';
+            div.style.top = positions[i].top + 'px';
+            div.style.zIndex = positions[i].zIndex;
+
+            const finalRot = positions[i].rotation;
+            // Animacion: cae desde arriba con rotacion
+            const startRot = (Math.random() - 0.5) * 90;
+            div.style.transform = `scale(0.3) rotate(${startRot}deg) translateY(-200px)`;
+
+            if (r.src) {
+                div.innerHTML = `<img src="${r.src}" alt="${r.caption}"><div class="photo-caption">${r.caption}</div>`;
+                div.onclick = () => openLightbox(r.src, r.caption);
+            } else {
+                div.innerHTML = `<div class="photo-placeholder">&#10087;<span>${r.caption}</span></div><div class="photo-caption">${r.caption}</div>`;
+            }
+
+            collage.appendChild(div);
+
+            // Animacion escalonada: cada foto cae con delay
+            setTimeout(() => {
+                div.classList.add('landed');
+                div.style.transition = `transform 0.8s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.6s ease`;
+                div.style.transform = `scale(1) rotate(${finalRot}deg) translateY(0)`;
+            }, 400 + i * 250);
+        });
+
+        // Particulas rosa en fondo
+        const particles = document.getElementById('recuerdos-particles');
+        for (let i = 0; i < 25; i++) {
+            const p = document.createElement('div');
+            p.className = 'r-particle';
+            p.style.left = Math.random() * 100 + '%';
+            p.style.top = (40 + Math.random() * 55) + '%';
+            p.style.animationDelay = Math.random() * 5 + 's';
+            p.style.animationDuration = (4 + Math.random() * 4) + 's';
+            p.style.background = ['#FF69B4', '#FFD700', '#FFEC8B', '#FF1493'][Math.floor(Math.random() * 4)];
+            particles.appendChild(p);
+        }
+    }
+
+    function goToRecuerdos() {
+        document.getElementById('flower-screen').style.display = 'none';
+        document.getElementById('overlay-text').style.display = 'none';
+        document.getElementById('bottom-text').style.display = 'none';
+        document.getElementById('flower-buttons').style.display = 'none';
+        document.getElementById('day-counter').style.display = 'none';
+        document.getElementById('secret-flower').style.display = 'none';
+        if (promiseInterval) { clearInterval(promiseInterval); promiseInterval = null; }
+        document.getElementById('recuerdos-screen').classList.add('visible');
+        document.getElementById('back-btn').classList.add('show');
+        buildCollage();
+    }
+
+    function goToFlores() {
+        document.getElementById('recuerdos-screen').classList.remove('visible');
+        document.getElementById('back-btn').classList.remove('show');
+        document.getElementById('flower-screen').style.display = 'block';
+        document.getElementById('overlay-text').style.display = 'block';
+        document.getElementById('bottom-text').style.display = 'block';
+        document.getElementById('flower-buttons').style.display = 'flex';
+        document.getElementById('day-counter').style.display = 'block';
+        document.getElementById('secret-flower').style.display = 'block';
+        startFloatingPromises();
+    }
+
+    function openLightbox(src, caption) {
+        document.getElementById('lb-img').src = src;
+        document.getElementById('lb-caption').textContent = caption || '';
+        document.getElementById('lightbox').classList.add('open');
+    }
+
+    function closeLightbox() {
+        document.getElementById('lightbox').classList.remove('open');
+    }
+
+    document.addEventListener('keydown', e => {
+        if (e.key === 'Escape') { closeLightbox(); closeCarta(); }
+    });
+
+    // =============================================
+    //  SECCION 4: CARTA SECRETA
+    // =============================================
+
+    function positionSecretFlower() {
+        // Posicionar la zona clickeable sobre el girasol de xR: 0.92
+        const hint = document.getElementById('secret-flower');
+        const flowerX = window.innerWidth * 0.92;
+        const flowerY = window.innerHeight * 0.38;
+        hint.style.left = (flowerX - 30) + 'px';
+        hint.style.top = (flowerY - 30) + 'px';
+        hint.classList.add('show');
+
+        window.addEventListener('resize', () => {
+            const fx = window.innerWidth * 0.92;
+            const fy = window.innerHeight * 0.38;
+            hint.style.left = (fx - 30) + 'px';
+            hint.style.top = (fy - 30) + 'px';
+        });
+    }
+
+    function openCarta() {
+        const fecha = new Date().toLocaleDateString('es-ES', {
+            day: 'numeric', month: 'long', year: 'numeric'
+        });
+        document.getElementById('carta-fecha').textContent = fecha;
+        document.getElementById('carta-screen').classList.add('visible');
+    }
+
+    function closeCarta() {
+        document.getElementById('carta-screen').classList.remove('visible');
+    }
+
+    // =============================================
+    //  SECCION 5: MUSICA
+    // =============================================
+
+    /*
+        PARA AGREGAR TU CANCION:
+        Opcion 1 - Archivo MP3: pon el mp3 en la misma carpeta y cambia la ruta abajo
+        Opcion 2 - URL directa a mp3
+        Ejemplo: const songSrc = 'cancion.mp3';
+    */
+    let audio = null;
+    let isPlaying = false;
+    const songSrc = 'Songs/Morat - A Dónde Vamos (Video Oficial) (1).mp3';
+
+    function toggleMusic() {
+        const btn = document.getElementById('music-btn');
+
+        if (!songSrc) {
+            // Si no hay cancion configurada, mostrar mensaje
+            btn.textContent = '~ Agrega tu canción ~';
+            setTimeout(() => {
+                btn.innerHTML = '&#9835; Reproducir Nuestra Canción';
+            }, 2000);
+            return;
+        }
+
+        if (!audio) {
+            audio = new Audio(songSrc);
+            audio.loop = true;
+        }
+
+        if (isPlaying) {
+            audio.pause();
+            isPlaying = false;
+            btn.innerHTML = '&#9835; Reproducir Nuestra Canción';
+            btn.classList.remove('playing');
+        } else {
+            audio.play();
+            isPlaying = true;
+            btn.innerHTML = '&#9835; Pausar Canción';
+            btn.classList.add('playing');
+        }
+    }
+
+    // =============================================
+    //  SECCION 6: PROMESAS FLOTANTES
+    // =============================================
+
+    const promesas = [
+        "Te amaré por siempre",
+        "Siempre juntos",
+        "Casarnos",
+        "Siempre lucharé por nuestro amor",
+        "Te haré la más feliz",
+        "Superaremos todo"
+    ];
+
+    let promiseIndex = 0;
+    let promiseInterval = null;
+
+    function startFloatingPromises() {
+        launchPromise();
+        promiseInterval = setInterval(launchPromise, 4000);
+    }
+
+    function launchPromise() {
+        const text = promesas[promiseIndex % promesas.length];
+        promiseIndex++;
+
+        const el = document.createElement('div');
+        el.className = 'floating-promise';
+        el.textContent = text;
+
+        // Posicion aleatoria horizontal
+        const startX = 10 + Math.random() * 75;
+        const startY = 65 + Math.random() * 20;
+        el.style.left = startX + '%';
+        el.style.top = startY + '%';
+
+        document.body.appendChild(el);
+
+        // Animar: aparece, sube y desaparece
+        const duration = 7000 + Math.random() * 3000;
+        const drift = (Math.random() - 0.5) * 100;
+        el.animate([
+            { opacity: 0, transform: 'translateY(0) translateX(0) scale(0.8)' },
+            { opacity: 0.85, transform: 'translateY(-30px) translateX(' + drift * 0.2 + 'px) scale(1)', offset: 0.15 },
+            { opacity: 0.7, transform: 'translateY(-120px) translateX(' + drift * 0.6 + 'px) scale(1)' , offset: 0.6 },
+            { opacity: 0, transform: 'translateY(-220px) translateX(' + drift + 'px) scale(0.9)' }
+        ], { duration: duration, easing: 'ease-out' });
+
+        setTimeout(() => el.remove(), duration);
     }
 
     // --- Iniciar ---
