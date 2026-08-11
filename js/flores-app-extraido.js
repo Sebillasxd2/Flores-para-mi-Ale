@@ -177,6 +177,8 @@
         // La capa decorativa (mariposas, luciérnagas, marco) arranca junto con
         // el jardín, no durante la intro, para no ensuciar la pantalla inicial.
         if (window.Decoracion && typeof Decoracion.init === 'function') Decoracion.init();
+        // Mensaje del día: si es la primera vez que entra hoy, la saluda solo.
+        if (window.MensajeDia && typeof MensajeDia.verSiEsNuevo === 'function') MensajeDia.verSiEsNuevo();
 
         animate();
     }

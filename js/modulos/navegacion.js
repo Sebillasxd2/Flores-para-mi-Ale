@@ -18,6 +18,8 @@
     // ya están cargados para ese momento). Se protege cada llamada por si
     // algún módulo no estuviera disponible.
     const ENTRADAS = [
+        { key: 'mensajedia', emoji: '💛', label: 'Mensaje de hoy',
+          accion: () => abrirModulo('MensajeDia') },
         { key: 'recuerdos', emoji: '❤', label: 'Recuerdos',
           accion: () => llamar('goToRecuerdos') },
         { key: 'historia', emoji: '🌟', label: 'Nuestra Historia',

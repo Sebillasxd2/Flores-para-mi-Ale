@@ -235,6 +235,46 @@ Siempre te amaré Alejandra.`,
     ],
 
     // ===============================================================
+    //  MENSAJE DEL DÍA  (la razón para entrar todos los días)
+    // ===============================================================
+    // Cada día aparece uno distinto, en orden, y cambia solo a medianoche.
+    // Cuando se terminan, vuelve a empezar. Agregá los que quieras: mientras
+    // más escribas, más tarda en repetirse. Escribí como si se lo dijeras a
+    // ella hoy; son tuyos, editalos y hacelos bien de ustedes.
+    mensajesDelDia: [
+        "Buenos días, mi amor. Que hoy te vaya lindo y te acuerdes de que alguien te ama muchísimo. 💛",
+        "Si estás leyendo esto es porque volviste, y eso me hace feliz. Gracias por elegirme cada día.",
+        "Te amo por cómo sos, no por lo que hacés. Aunque todo lo que hacés también me encanta.",
+        "Hoy quiero recordarte que sos lo mejor que me pasó. Así de simple.",
+        "Cierra los ojos un segundo. Ese abrazo que imaginaste, te lo debo cuando nos veamos.",
+        "Me gusta pensar en el futuro, porque en todos los futuros que imagino, estás vos.",
+        "Gracias por tu paciencia, por tu ternura, y por aguantarme en mis días raros.",
+        "Sos mi lugar favorito, y ni siquiera sos un lugar.",
+        "Aunque hoy no nos veamos, quiero que sepas que te pensé. Otra vez. Como siempre.",
+        "Prometo seguir eligiéndote, en los días fáciles y en los difíciles.",
+        "Me hacés mejor persona sin proponértelo. Eso es un poder que solo tenés vos.",
+        "Si tuviera que volver a empezar, te elegiría de nuevo, cada vez.",
+        "Tu sonrisa me arregla días enteros. Guardá una para hoy.",
+        "Extraño hasta las cosas más chiquitas tuyas. Sobre todo esas.",
+        "No sé qué hice para merecerte, pero pienso seguir haciéndolo.",
+        "Hoy también estoy orgulloso de vos. De lo fuerte que sos.",
+        "Sos mi paz en medio del ruido. Gracias por existir, chiquitita.",
+        "Cada 'te amo' que te digo se queda corto, pero acá va uno más: te amo.",
+        "Quiero envejecer contigo y seguir mirándote como te miro hoy.",
+        "Me encanta que seas mía y saber que soy tuyo. Somos un buen equipo.",
+        "Cuando pienso en 'hogar', pienso en vos.",
+        "Hoy te mando un beso a la distancia. Después te lo doy en persona, con intereses.",
+        "Sos la mejor decisión que tomé, y la sigo tomando todos los días.",
+        "Gracias por hacer que lo cotidiano se sienta especial solo por estar con vos.",
+        "Que nunca te falten flores amarillas ni motivos para sonreír. De los dos me encargo yo.",
+        "Aunque el mundo esté apurado, con vos aprendí a disfrutar la calma.",
+        "Te amo en presente, en pasado y en todos los tiempos que vengan.",
+        "Sos mi persona. La de las buenas noticias y también la de los abrazos difíciles.",
+        "Hoy quiero que te sientas amada, porque lo estás. Muchísimo.",
+        "Nos falta mucho por vivir juntos, y no puedo esperar a vivirlo con vos.",
+    ],
+
+    // ===============================================================
     //  DECORACION: prender/apagar efectos visuales
     // ===============================================================
     decoracion: {
@@ -268,3 +308,11 @@ DATOS.momentosGraciosos.forEach(m => {
 DATOS.playlist.forEach(p => {
     p.src = `Songs/${p.archivo}`;
 });
+
+// ===================================================================
+//  IMPORTANTE: dejar DATOS disponible para todos los modulos.
+//  "const DATOS" por si solo NO crea window.DATOS (asi funciona el
+//  JavaScript), y los modulos (playlist, historia, album, etc.) leen
+//  window.DATOS. Sin esta linea, esas secciones salen vacias.
+// ===================================================================
+window.DATOS = DATOS;

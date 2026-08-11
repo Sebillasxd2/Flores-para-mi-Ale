@@ -1,0 +1,141 @@
+/*
+    Tarjeta del "Mensaje de hoy": un modal cálido que saluda a Ale cada día.
+    Prefijo de clases: .md-
+*/
+
+.md-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 255;                 /* encima de las secciones (200), debajo del lightbox (300) */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+    background: rgba(5, 0, 15, 0.85);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.5s ease;
+}
+.md-overlay.md-visible {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+.md-card {
+    position: relative;
+    width: 100%;
+    max-width: 460px;
+    padding: 42px 30px 30px;
+    text-align: center;
+    border-radius: 26px;
+    background:
+        radial-gradient(ellipse at 50% 0%, rgba(255, 105, 180, 0.12), transparent 60%),
+        linear-gradient(160deg, rgba(30, 12, 52, 0.96), rgba(12, 2, 24, 0.98));
+    border: 1px solid rgba(255, 215, 0, 0.35);
+    box-shadow: 0 20px 70px rgba(0, 0, 0, 0.6),
+                0 0 70px rgba(255, 105, 180, 0.18),
+                inset 0 0 60px rgba(255, 215, 0, 0.05);
+    transform: translateY(24px) scale(0.94);
+    opacity: 0;
+    transition: transform 0.6s cubic-bezier(0.34, 1.45, 0.5, 1), opacity 0.6s ease;
+}
+.md-overlay.md-visible .md-card {
+    transform: translateY(0) scale(1);
+    opacity: 1;
+}
+
+.md-flor {
+    font-size: 46px;
+    line-height: 1;
+    filter: drop-shadow(0 0 16px rgba(255, 215, 0, 0.55));
+    animation: mdFlota 4s ease-in-out infinite;
+}
+@keyframes mdFlota {
+    0%, 100% { transform: translateY(0) rotate(-4deg); }
+    50%      { transform: translateY(-6px) rotate(4deg); }
+}
+
+.md-titulo {
+    margin-top: 10px;
+    font-family: 'Dancing Script', cursive;
+    font-size: clamp(24px, 6vw, 34px);
+    font-weight: 700;
+    color: #FFD700;
+    text-shadow: 0 0 25px rgba(255, 215, 0, 0.45);
+}
+.md-fecha {
+    margin-top: 4px;
+    font-family: 'Dancing Script', cursive;
+    font-size: clamp(13px, 3.2vw, 17px);
+    color: #FFB6C1;
+    text-transform: capitalize;
+    opacity: 0.85;
+}
+
+.md-msg {
+    margin: 22px auto 8px;
+    max-width: 34ch;
+    font-family: 'Dancing Script', cursive;
+    font-size: clamp(21px, 5.4vw, 28px);
+    line-height: 1.4;
+    color: #FFF6DC;
+    text-shadow: 0 0 18px rgba(255, 236, 139, 0.3);
+}
+
+.md-contador {
+    margin-top: 16px;
+    font-family: 'Dancing Script', cursive;
+    font-size: clamp(13px, 3.2vw, 17px);
+    color: #FFEC8B;
+    opacity: 0.8;
+}
+
+.md-ok {
+    margin-top: 24px;
+    padding: 12px 30px;
+    font-family: 'Dancing Script', cursive;
+    font-size: clamp(17px, 4vw, 21px);
+    font-weight: 700;
+    color: #0a0015;
+    background: linear-gradient(135deg, #FFD700, #FFB6C1);
+    border: none;
+    border-radius: 26px;
+    cursor: pointer;
+    box-shadow: 0 6px 24px rgba(255, 215, 0, 0.35);
+    transition: transform 0.3s ease, box-shadow 0.3s ease, filter 0.3s ease;
+}
+.md-ok:hover { transform: scale(1.05); filter: brightness(1.06); box-shadow: 0 8px 34px rgba(255, 105, 180, 0.4); }
+.md-ok:active { transform: scale(0.97); }
+
+.md-close {
+    position: absolute;
+    top: 12px;
+    right: 14px;
+    width: 38px;
+    height: 38px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: sans-serif;
+    font-size: 26px;
+    line-height: 1;
+    color: #FFD700;
+    background: rgba(10, 0, 20, 0.5);
+    border: 1px solid rgba(255, 215, 0, 0.3);
+    border-radius: 50%;
+    cursor: pointer;
+    transition: transform 0.3s ease, background 0.3s ease;
+}
+.md-close:hover { transform: scale(1.15); background: rgba(255, 215, 0, 0.15); }
+
+@media (max-width: 600px) {
+    .md-card { padding: 38px 22px 26px; border-radius: 22px; }
+}
+
+/* Respetá a quien prefiere menos movimiento */
+@media (prefers-reduced-motion: reduce) {
+    .md-flor { animation: none; }
+    .md-card, .md-overlay { transition: opacity 0.3s ease; }
+}

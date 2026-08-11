@@ -10,7 +10,7 @@
 
 // Versioná este nombre cada vez que cambien los archivos cacheados.
 // Al cambiarlo, "activate" borra las versiones viejas automáticamente.
-const CACHE_NAME = 'flores-ale-v1';
+const CACHE_NAME = 'flores-ale-v2';
 
 // Las 7 fotos que muestran los recuerdos (mismo nombre en web/ y thumbs/).
 const FOTOS = [
@@ -53,6 +53,7 @@ const APP_SHELL = [
   'js/modulos/momentos.js',
   'js/modulos/decoracion.js',
   'js/modulos/aniversario.js',
+  'js/modulos/mensaje-dia.js',
 
   // CSS de cada módulo
   'css/modulos/navegacion.css',
@@ -62,6 +63,7 @@ const APP_SHELL = [
   'css/modulos/momentos.css',
   'css/modulos/decoracion.css',
   'css/modulos/aniversario.css',
+  'css/modulos/mensaje-dia.css',
 
   // Iconos e imagen social
   'icons/icon-192.png',
