@@ -1,0 +1,250 @@
+/*
+    ===================================================================
+    MODULO: MODO ANIVERSARIO  (estilos)
+    -------------------------------------------------------------------
+    Se carga DESPUES de base-extraido.css y _secciones.css.
+    Prefijo de clases: .aniv-
+    Clases de <body>: .es-dia-especial / .es-aniversario-grande
+
+    Coordenadas dentro del jardin (para no chocar):
+      - #nav-fab / #nav-panel viven arriba a la derecha (z-index 72).
+      - El cartelito se ancla arriba-centro, POR DEBAJO del fab, asi que
+        no lo tapa. z-index 80 => se ve sobre el jardin pero queda debajo
+        de la intro (100), las secciones (200) y el lightbox (300).
+    ===================================================================
+*/
+
+/* ==================================================================
+   1) BRILLO EXTRA EN EL DIA ESPECIAL (titulo y contador)
+   Si esos elementos no existen todavia, estos selectores simplemente
+   no aplican: no se rompe nada.
+   ================================================================== */
+.es-dia-especial #title-text {
+    text-shadow:
+        0 0 24px rgba(255, 215, 0, 0.85),
+        0 0 55px rgba(255, 105, 180, 0.55);
+    animation: anivBrilloTitulo 3.4s ease-in-out infinite;
+}
+.es-dia-especial #day-counter .counter-number {
+    text-shadow:
+        0 0 26px rgba(255, 215, 0, 0.8),
+        0 0 60px rgba(255, 236, 139, 0.5);
+}
+.es-dia-especial #day-counter .counter-label {
+    color: #FFEC8B;
+    text-shadow: 0 0 16px rgba(255, 236, 139, 0.6);
+}
+
+/* El aniversario grande sube todavia mas el brillo. */
+.es-aniversario-grande #title-text {
+    text-shadow:
+        0 0 30px rgba(255, 215, 0, 1),
+        0 0 70px rgba(255, 20, 147, 0.7);
+}
+.es-aniversario-grande #day-counter .counter-number {
+    text-shadow:
+        0 0 34px rgba(255, 215, 0, 0.95),
+        0 0 80px rgba(255, 105, 180, 0.6);
+}
+
+@keyframes anivBrilloTitulo {
+    0%, 100% { filter: brightness(1); }
+    50%      { filter: brightness(1.25); }
+}
+
+/* ==================================================================
+   2) EL CARTELITO (banner) ARRIBA-CENTRO
+   ================================================================== */
+.aniv-banner-wrap {
+    position: fixed;
+    /* Debajo del fab (que termina ~a los 70px) y arriba del contador (28vh) */
+    top: clamp(78px, 9vh, 100px);
+    left: 0;
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    padding: 0 12px;
+    box-sizing: border-box;
+    z-index: 80;
+    pointer-events: none; /* el aire alrededor deja pasar los toques */
+}
+.aniv-banner-wrap.aniv-oculto { display: none; }
+
+.aniv-banner {
+    pointer-events: auto; /* la pildora si es interactiva (boton cerrar) */
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    max-width: min(92vw, 560px);
+    padding: 12px 16px 12px 20px;
+    background: rgba(10, 0, 20, 0.78);
+    border: 2px solid rgba(255, 215, 0, 0.55);
+    border-radius: 30px;
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    box-shadow:
+        0 0 28px rgba(255, 215, 0, 0.28),
+        0 8px 30px rgba(0, 0, 0, 0.45);
+    color: #FFD700;
+    text-align: center;
+    opacity: 0;
+    transform: translateY(-22px);
+    animation: anivEntraBanner 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.15s forwards;
+}
+
+.aniv-banner-deco {
+    flex: 0 0 auto;
+    font-size: 1.1em;
+    color: #FFEC8B;
+    text-shadow: 0 0 12px rgba(255, 236, 139, 0.8);
+    animation: anivTitila 2.6s ease-in-out infinite;
+}
+
+.aniv-banner-msg {
+    flex: 1 1 auto;
+    font-family: 'Dancing Script', cursive;
+    font-weight: 700;
+    font-size: clamp(16px, 4.4vw, 24px);
+    line-height: 1.2;
+    color: #FFD700;
+    text-shadow: 0 0 18px rgba(255, 215, 0, 0.55);
+}
+
+.aniv-cerrar {
+    flex: 0 0 auto;
+    width: 30px;
+    height: 30px;
+    line-height: 1;
+    padding: 0;
+    font-size: 22px;
+    font-family: 'Playfair Display', serif;
+    color: #FFB6C1;
+    background: rgba(255, 105, 180, 0.12);
+    border: 1.5px solid rgba(255, 182, 193, 0.45);
+    border-radius: 50%;
+    cursor: pointer;
+    transition: transform 0.25s ease, background 0.25s ease, color 0.25s ease;
+}
+.aniv-cerrar:hover,
+.aniv-cerrar:focus-visible {
+    background: rgba(255, 105, 180, 0.28);
+    color: #FFF;
+    transform: scale(1.12);
+    outline: none;
+}
+.aniv-cerrar:focus-visible {
+    box-shadow: 0 0 0 3px rgba(255, 236, 139, 0.6);
+}
+.aniv-cerrar:active { transform: scale(0.94); }
+
+/* --- Version GRANDE del cartelito (8 de agosto) --- */
+.aniv-banner--grande {
+    border-color: rgba(255, 215, 0, 0.85);
+    background: linear-gradient(
+        135deg,
+        rgba(30, 10, 58, 0.85),
+        rgba(60, 10, 40, 0.82)
+    );
+    box-shadow:
+        0 0 40px rgba(255, 215, 0, 0.45),
+        0 0 70px rgba(255, 20, 147, 0.3),
+        0 10px 34px rgba(0, 0, 0, 0.5);
+    animation:
+        anivEntraBanner 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.15s forwards,
+        anivLatido 2.8s ease-in-out 1.1s infinite;
+}
+.aniv-banner--grande .aniv-banner-msg {
+    font-size: clamp(18px, 5.2vw, 30px);
+    color: #FFEC8B;
+    text-shadow:
+        0 0 22px rgba(255, 215, 0, 0.8),
+        0 0 40px rgba(255, 105, 180, 0.5);
+}
+
+@keyframes anivEntraBanner {
+    to { opacity: 1; transform: translateY(0); }
+}
+@keyframes anivLatido {
+    0%, 100% { box-shadow: 0 0 40px rgba(255, 215, 0, 0.45), 0 0 70px rgba(255, 20, 147, 0.3), 0 10px 34px rgba(0, 0, 0, 0.5); }
+    50%      { box-shadow: 0 0 58px rgba(255, 215, 0, 0.7),  0 0 95px rgba(255, 20, 147, 0.45), 0 10px 34px rgba(0, 0, 0, 0.5); }
+}
+@keyframes anivTitila {
+    0%, 100% { opacity: 0.55; transform: scale(0.9); }
+    50%      { opacity: 1;    transform: scale(1.1); }
+}
+
+/* ==================================================================
+   3) LLUVIA DE CORAZONES / PETALOS / CONFETI  (aniversario grande)
+   ================================================================== */
+.aniv-celebracion {
+    position: fixed;
+    inset: 0;
+    z-index: 79;          /* justo debajo del cartelito, sobre el jardin */
+    pointer-events: none; /* nunca bloquea los controles */
+    overflow: hidden;
+}
+.aniv-celebracion.aniv-oculto { display: none; }
+
+.aniv-pieza {
+    position: absolute;
+    top: -12vh;
+    left: 0;
+    will-change: transform, opacity;
+    opacity: 0;
+    animation-name: anivCaer;
+    animation-timing-function: linear;
+    animation-iteration-count: infinite;
+}
+
+.aniv-emoji {
+    font-size: 1.4em;
+    line-height: 1;
+    filter: drop-shadow(0 0 6px rgba(255, 215, 0, 0.5));
+}
+
+.aniv-confeti {
+    width: 9px;
+    height: 14px;
+    border-radius: 2px;
+    transform-origin: center;
+}
+.aniv-confeti--oro {
+    background: linear-gradient(180deg, #FFEC8B, #FFD700);
+    box-shadow: 0 0 8px rgba(255, 215, 0, 0.6);
+}
+.aniv-confeti--rosa {
+    background: linear-gradient(180deg, #FFB6C1, #FF1493);
+    box-shadow: 0 0 8px rgba(255, 105, 180, 0.6);
+}
+
+@keyframes anivCaer {
+    0%   { transform: translate3d(0, 0, 0) rotate(0deg); opacity: 0; }
+    8%   { opacity: 1; }
+    90%  { opacity: 1; }
+    100% {
+        transform: translate3d(var(--aniv-x, 0px), 122vh, 0) rotate(var(--aniv-r, 360deg));
+        opacity: 0;
+    }
+}
+
+/* ==================================================================
+   4) ACCESIBILIDAD: respetar "menos movimiento"
+   ================================================================== */
+@media (prefers-reduced-motion: reduce) {
+    .aniv-banner,
+    .aniv-banner--grande,
+    .aniv-banner-deco,
+    .es-dia-especial #title-text {
+        animation: none !important;
+    }
+    .aniv-banner { opacity: 1; transform: none; }
+    .aniv-celebracion { display: none !important; }
+}
+
+/* ==================================================================
+   5) Ajustes finos en celulares muy angostos
+   ================================================================== */
+@media (max-width: 380px) {
+    .aniv-banner { padding: 10px 12px 10px 16px; gap: 8px; }
+    .aniv-cerrar { width: 26px; height: 26px; font-size: 19px; }
+}

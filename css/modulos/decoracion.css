@@ -1,0 +1,265 @@
+/*
+    ===================================================================
+    MODULO: CAPA DECORATIVA AMBIENTAL  —  prefijo .deco-
+    -------------------------------------------------------------------
+    Luciernagas que titilan, mariposas que cruzan la escena, un marco
+    dorado de filigrana en las esquinas y una textura/viniteado calido.
+    Todo dibujado con CSS/emoji (CERO recursos externos) y de bajo
+    consumo (pocas particulas, animaciones GPU-friendly).
+
+    Se carga DESPUES de base-extraido.css y _secciones.css.
+
+    Capas (dos, ambas pointer-events:none, jamas bloquean clics):
+      #deco-capa   z-index 55   -> sobre el jardin (canvas z-index 50),
+                                   debajo de textos y botones (z-index 60+)
+      #deco-marco  z-index 245  -> enmarca tambien las secciones (.pantalla),
+                                   debajo del boton "volver" (z-index 260)
+    ===================================================================
+*/
+
+/* ------------------------------------------------------------------ */
+/*  CAPA PRINCIPAL: vive sobre la escena del jardin                    */
+/* ------------------------------------------------------------------ */
+#deco-capa {
+    position: fixed;
+    inset: 0;
+    /* El jardin (canvas #flower-screen) es z-index 50 y pinta un fondo
+       OPACO cada frame; por eso esta capa debe ir por ENCIMA (>50) para
+       verse, y por debajo de textos/botones (60+). */
+    z-index: 55;
+    pointer-events: none;   /* NUNCA bloquea toques ni clics */
+    overflow: hidden;
+    /* Vinieteado suave: centro transparente, bordes apenas calidos.
+       Da foco y calidez sin oscurecer el jardin. */
+    background:
+        radial-gradient(ellipse 120% 85% at 50% 42%,
+            rgba(10, 0, 20, 0) 55%,
+            rgba(10, 0, 20, 0.18) 82%,
+            rgba(10, 0, 20, 0.34) 100%);
+}
+
+/* Grano finisimo (SVG inline como data-URI: es local, no es un recurso
+   externo). Apenas perceptible, estatico, para dar textura calida. */
+.deco-grano {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0.045;
+    mix-blend-mode: soft-light;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    background-size: 140px 140px;
+}
+
+/* Brillo calido tenue desde abajo (evoca el campo dorado). */
+.deco-calidez {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background:
+        radial-gradient(ellipse 90% 50% at 50% 108%,
+            rgba(255, 215, 0, 0.10) 0%,
+            rgba(255, 215, 0, 0.03) 40%,
+            rgba(255, 215, 0, 0) 70%);
+}
+
+/* ------------------------------------------------------------------ */
+/*  LUCIERNAGAS                                                         */
+/* ------------------------------------------------------------------ */
+.deco-luci {
+    position: absolute;
+    width: var(--sz, 4px);
+    height: var(--sz, 4px);
+    border-radius: 50%;
+    background: radial-gradient(circle,
+        #FFF6C8 0%,
+        #FFEC8B 35%,
+        rgba(255, 215, 0, 0.75) 55%,
+        rgba(255, 215, 0, 0) 72%);
+    box-shadow:
+        0 0 6px 2px rgba(255, 236, 139, 0.55),
+        0 0 12px 4px rgba(255, 215, 0, 0.28);
+    opacity: 0;
+    /* Dos animaciones a la vez sobre propiedades distintas (transform y
+       opacity), asi no compiten: una vaga, la otra titila. */
+    animation:
+        deco-luci-vagar var(--dur, 16s) ease-in-out var(--delay, 0s) infinite,
+        deco-luci-titilar var(--tw, 3.4s) ease-in-out var(--delay, 0s) infinite;
+}
+
+/* Deriva organica: puntos de control relativos a --dx / --dy (con signo
+   aleatorio por elemento). Vuelve al origen para bucle perfecto. */
+@keyframes deco-luci-vagar {
+    0%   { transform: translate(0, 0); }
+    25%  { transform: translate(var(--dx, 30px), var(--dy, -24px)); }
+    50%  { transform: translate(calc(var(--dx, 30px) * -0.55), calc(var(--dy, -24px) * 0.85)); }
+    75%  { transform: translate(calc(var(--dx, 30px) * 0.45), calc(var(--dy, -24px) * -0.7)); }
+    100% { transform: translate(0, 0); }
+}
+@keyframes deco-luci-titilar {
+    0%, 100% { opacity: 0.12; }
+    45%      { opacity: 0.85; }
+    60%      { opacity: 0.55; }
+}
+
+/* ------------------------------------------------------------------ */
+/*  MARIPOSAS  (emoji con aleteo)                                       */
+/* ------------------------------------------------------------------ */
+.deco-mari {
+    position: absolute;
+    top: var(--top, 40%);
+    left: 0;
+    will-change: transform;
+    animation: deco-mari-cruzar var(--dur, 22s) linear var(--delay, 0s) infinite;
+}
+.deco-mari.deco-mari-rev {
+    animation-name: deco-mari-cruzar-rev;
+}
+
+/* El aleteo va en un hijo (transform propio) para no pelear con el
+   transform de traslado del padre. scaleX simula el batir de las alas. */
+.deco-mari-al {
+    display: inline-block;
+    font-size: var(--fs, 24px);
+    line-height: 1;
+    filter: drop-shadow(0 0 6px rgba(255, 215, 0, 0.35));
+    animation: deco-mari-aletear 0.32s ease-in-out infinite;
+}
+
+/* Cruza de izquierda a derecha subiendo y bajando suave, con leve giro. */
+@keyframes deco-mari-cruzar {
+    0%   { transform: translate(-16vw, 0) rotate(-5deg); opacity: 0; }
+    8%   { opacity: 0.9; }
+    30%  { transform: translate(28vw, var(--sube, -30px)) rotate(6deg); }
+    55%  { transform: translate(54vw, calc(var(--sube, -30px) * -0.8)) rotate(-4deg); }
+    80%  { transform: translate(82vw, var(--sube, -30px)) rotate(5deg); }
+    92%  { opacity: 0.9; }
+    100% { transform: translate(118vw, 0) rotate(-3deg); opacity: 0; }
+}
+/* Variante espejada: cruza de derecha a izquierda. */
+@keyframes deco-mari-cruzar-rev {
+    0%   { transform: translate(118vw, 0) rotate(5deg) scaleX(-1); opacity: 0; }
+    8%   { opacity: 0.9; }
+    30%  { transform: translate(82vw, var(--sube, -30px)) rotate(-6deg) scaleX(-1); }
+    55%  { transform: translate(54vw, calc(var(--sube, -30px) * -0.8)) rotate(4deg) scaleX(-1); }
+    80%  { transform: translate(28vw, var(--sube, -30px)) rotate(-5deg) scaleX(-1); }
+    92%  { opacity: 0.9; }
+    100% { transform: translate(-16vw, 0) rotate(3deg) scaleX(-1); opacity: 0; }
+}
+@keyframes deco-mari-aletear {
+    0%, 100% { transform: scaleX(1); }
+    50%      { transform: scaleX(0.38); }
+}
+
+/* ------------------------------------------------------------------ */
+/*  MARCO DORADO  (filigrana en las 4 esquinas del viewport)           */
+/* ------------------------------------------------------------------ */
+#deco-marco {
+    position: fixed;
+    inset: 0;
+    z-index: 245;
+    pointer-events: none;   /* solo enmarca, jamas bloquea */
+    /* Aparece muy suave para no competir con la intro. */
+    opacity: 0;
+    animation: deco-marco-aparecer 2.6s ease 0.6s forwards;
+}
+@keyframes deco-marco-aparecer {
+    from { opacity: 0; }
+    to   { opacity: 1; }
+}
+
+/* Contenedor de una esquina. Un pelin adentro para elegancia y para
+   respetar el safe-area (notch) en celulares. */
+.deco-esquina {
+    position: absolute;
+    width: clamp(64px, 15vw, 128px);
+    height: clamp(64px, 15vw, 128px);
+}
+.deco-esq-tl {
+    top: max(10px, env(safe-area-inset-top, 0px));
+    left: max(10px, env(safe-area-inset-left, 0px));
+}
+.deco-esq-tr {
+    top: max(10px, env(safe-area-inset-top, 0px));
+    right: max(10px, env(safe-area-inset-right, 0px));
+    transform: scaleX(-1);
+}
+.deco-esq-bl {
+    bottom: max(10px, env(safe-area-inset-bottom, 0px));
+    left: max(10px, env(safe-area-inset-left, 0px));
+    transform: scaleY(-1);
+}
+.deco-esq-br {
+    bottom: max(10px, env(safe-area-inset-bottom, 0px));
+    right: max(10px, env(safe-area-inset-right, 0px));
+    transform: scale(-1, -1);
+}
+
+/* Curva principal de filigrana: una linea dorada finisima que se
+   desvanece hacia adentro gracias a la mascara. */
+.deco-esquina::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-top: 1.4px solid rgba(255, 215, 0, 0.42);
+    border-left: 1.4px solid rgba(255, 215, 0, 0.42);
+    border-top-left-radius: 92%;
+    box-shadow: -1px -1px 10px rgba(255, 215, 0, 0.12);
+    -webkit-mask-image: linear-gradient(135deg, #000 8%, transparent 72%);
+            mask-image: linear-gradient(135deg, #000 8%, transparent 72%);
+}
+
+/* Segunda linea concentrica, aun mas tenue, para dar riqueza. */
+.deco-esquina::after {
+    content: "";
+    position: absolute;
+    top: 30%;
+    left: 30%;
+    right: -8%;
+    bottom: -8%;
+    border-top: 1px solid rgba(255, 236, 139, 0.30);
+    border-left: 1px solid rgba(255, 236, 139, 0.30);
+    border-top-left-radius: 80%;
+    -webkit-mask-image: linear-gradient(135deg, #000 0%, transparent 60%);
+            mask-image: linear-gradient(135deg, #000 0%, transparent 60%);
+}
+
+/* Pequeno destello floral en el vertice de cada esquina. */
+.deco-esq-flor {
+    position: absolute;
+    top: -3px;
+    left: -3px;
+    width: clamp(7px, 1.6vw, 11px);
+    height: clamp(7px, 1.6vw, 11px);
+    border-radius: 50%;
+    background: radial-gradient(circle,
+        #FFF6C8 0%,
+        #FFEC8B 45%,
+        rgba(255, 215, 0, 0.5) 65%,
+        rgba(255, 215, 0, 0) 78%);
+    box-shadow: 0 0 9px 2px rgba(255, 215, 0, 0.35);
+}
+
+/* ------------------------------------------------------------------ */
+/*  ACCESIBILIDAD: respetar "reducir movimiento"                       */
+/*  Se apagan derivas y cruces; las luciernagas quedan quietas con un   */
+/*  brillo tenue y el marco simplemente aparece.                        */
+/* ------------------------------------------------------------------ */
+@media (prefers-reduced-motion: reduce) {
+    .deco-luci {
+        animation: none;
+        opacity: 0.5;
+    }
+    .deco-mari {
+        animation: none;
+        /* Se posan quietas dentro de la escena, sin cruzar. */
+        transform: translate(var(--rest, 20vw), 0);
+        opacity: 0.85;
+    }
+    .deco-mari-al {
+        animation: none;
+    }
+    #deco-marco {
+        animation: none;
+        opacity: 1;
+    }
+}

@@ -1,0 +1,226 @@
+/*
+    ===================================================================
+    PLAYLIST.CSS  -  Barra compacta del reproductor (prefijo .pl-)
+    ===================================================================
+    Barra fija abajo del todo, elegante y "de vidrio", por encima de los
+    botones del jardin (z-index 75) pero por debajo de las pantallas
+    (.pantalla usa z-index 200), asi nunca tapa el boton "volver".
+    Mobile-first, 100% responsive, tactil.
+*/
+
+.pl-bar {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 75;
+    box-sizing: border-box;
+    padding: calc(8px + env(safe-area-inset-bottom, 0px)) clamp(10px, 4vw, 22px) 10px;
+    padding-top: 0; /* la barra de progreso vive pegada arriba */
+
+    background: rgba(10, 0, 20, 0.82);
+    border-top: 1.5px solid rgba(255, 215, 0, 0.4);
+    box-shadow: 0 -6px 28px rgba(0, 0, 0, 0.45),
+                0 -2px 30px rgba(255, 105, 180, 0.12);
+    -webkit-backdrop-filter: blur(12px);
+    backdrop-filter: blur(12px);
+
+    /* Oculta por defecto: entra deslizando desde abajo */
+    transform: translateY(115%);
+    opacity: 0;
+    pointer-events: none;
+    transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.45s ease;
+}
+.pl-bar.pl-visible {
+    transform: translateY(0);
+    opacity: 1;
+    pointer-events: auto;
+}
+
+/* --- Barra de progreso (tactil) --- */
+.pl-progress {
+    position: relative;
+    width: 100%;
+    height: 14px;               /* zona de toque comoda */
+    display: flex;
+    align-items: center;
+    cursor: pointer;
+    touch-action: manipulation;
+    margin-bottom: 4px;
+}
+.pl-progress::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 50%;
+    transform: translateY(-50%);
+    height: 3px;
+    border-radius: 3px;
+    background: rgba(255, 236, 139, 0.18);
+}
+.pl-progress-fill {
+    position: absolute;
+    left: 0;
+    top: 50%;
+    transform: translateY(-50%);
+    height: 3px;
+    width: 0%;
+    border-radius: 3px;
+    background: linear-gradient(90deg, #FF69B4, #FFD700);
+    box-shadow: 0 0 10px rgba(255, 215, 0, 0.5);
+    transition: width 0.15s linear;
+}
+.pl-progress:focus-visible {
+    outline: none;
+}
+.pl-progress:focus-visible::before {
+    box-shadow: 0 0 0 2px rgba(255, 215, 0, 0.5);
+}
+
+/* --- Fila principal: info + controles + cerrar --- */
+.pl-body {
+    display: flex;
+    align-items: center;
+    gap: clamp(8px, 2.5vw, 16px);
+}
+
+.pl-info {
+    flex: 1 1 auto;
+    min-width: 0;               /* permite truncar el texto */
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    line-height: 1.15;
+}
+.pl-titulo {
+    font-family: 'Dancing Script', cursive;
+    font-size: clamp(17px, 4.6vw, 22px);
+    font-weight: 700;
+    color: #FFD700;
+    text-shadow: 0 0 14px rgba(255, 215, 0, 0.45);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+.pl-artista {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: clamp(11px, 3vw, 14px);
+    color: #FFB6C1;
+    text-shadow: 0 0 10px rgba(255, 105, 180, 0.35);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+.pl-hint {
+    font-family: 'Dancing Script', cursive;
+    font-size: clamp(12px, 3vw, 15px);
+    color: #FFEC8B;
+    text-shadow: 0 0 10px rgba(255, 236, 139, 0.5);
+    max-height: 0;
+    opacity: 0;
+    overflow: hidden;
+    transition: max-height 0.35s ease, opacity 0.35s ease, margin 0.35s ease;
+}
+.pl-hint.pl-hint-visible {
+    max-height: 26px;
+    opacity: 1;
+    margin-top: 2px;
+}
+
+/* --- Controles --- */
+.pl-controls {
+    flex: 0 0 auto;
+    display: flex;
+    align-items: center;
+    gap: clamp(4px, 2vw, 10px);
+}
+
+.pl-btn {
+    -webkit-appearance: none;
+    appearance: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(10, 0, 20, 0.6);
+    border: 1.5px solid rgba(255, 215, 0, 0.45);
+    color: #FFD700;
+    border-radius: 50%;
+    cursor: pointer;
+    line-height: 1;
+    -webkit-backdrop-filter: blur(6px);
+    backdrop-filter: blur(6px);
+    transition: transform 0.25s ease, box-shadow 0.25s ease, background 0.25s ease, opacity 0.25s ease;
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+}
+.pl-btn:hover {
+    background: rgba(255, 215, 0, 0.12);
+    box-shadow: 0 0 18px rgba(255, 215, 0, 0.3);
+}
+.pl-btn:active {
+    transform: scale(0.9);
+}
+.pl-btn:focus-visible {
+    outline: 2px solid rgba(255, 215, 0, 0.7);
+    outline-offset: 2px;
+}
+.pl-btn:disabled {
+    opacity: 0.4;
+    cursor: default;
+    box-shadow: none;
+}
+
+/* tamanos: prev/next comodos, play mas grande y protagonista */
+.pl-prev, .pl-next {
+    width: clamp(38px, 11vw, 46px);
+    height: clamp(38px, 11vw, 46px);
+    font-size: clamp(15px, 4.2vw, 19px);
+}
+.pl-play {
+    width: clamp(48px, 14vw, 58px);
+    height: clamp(48px, 14vw, 58px);
+    font-size: clamp(18px, 5vw, 24px);
+    color: #FF69B4;
+    border-color: rgba(255, 105, 180, 0.6);
+    box-shadow: 0 0 22px rgba(255, 105, 180, 0.25);
+}
+.pl-play:hover {
+    background: rgba(255, 105, 180, 0.14);
+    box-shadow: 0 0 30px rgba(255, 105, 180, 0.4);
+}
+
+/* boton cerrar, discreto a la derecha */
+.pl-close {
+    flex: 0 0 auto;
+    width: clamp(30px, 9vw, 36px);
+    height: clamp(30px, 9vw, 36px);
+    font-size: clamp(13px, 3.6vw, 16px);
+    border-color: rgba(255, 215, 0, 0.3);
+    color: rgba(255, 236, 139, 0.85);
+    background: rgba(10, 0, 20, 0.4);
+}
+
+/* Pulso suave del play mientras suena */
+.pl-bar.pl-sonando .pl-play {
+    animation: plPulse 1.6s ease-in-out infinite;
+}
+@keyframes plPulse {
+    0%, 100% { box-shadow: 0 0 20px rgba(255, 105, 180, 0.25); }
+    50%      { box-shadow: 0 0 36px rgba(255, 105, 180, 0.5), 0 0 60px rgba(255, 215, 0, 0.18); }
+}
+
+/* Pantallas muy angostas: ganamos un poco de espacio */
+@media (max-width: 340px) {
+    .pl-controls { gap: 3px; }
+    .pl-body { gap: 6px; }
+}
+
+/* Respeto por quien prefiere menos movimiento */
+@media (prefers-reduced-motion: reduce) {
+    .pl-bar { transition: opacity 0.3s ease; transform: none; }
+    .pl-bar:not(.pl-visible) { transform: none; }
+    .pl-progress-fill { transition: none; }
+    .pl-bar.pl-sonando .pl-play { animation: none; }
+}

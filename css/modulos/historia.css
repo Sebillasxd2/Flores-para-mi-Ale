@@ -1,0 +1,226 @@
+/*
+    ===================================================================
+    MODULO: NUESTRA HISTORIA (linea de tiempo)  —  prefijo .hist-
+    -------------------------------------------------------------------
+    Se carga DESPUES de base-extraido.css y de _secciones.css.
+    Usa las clases compartidas .pantalla / .pantalla-header /
+    .pantalla-titulo / .pantalla-sub / .pantalla-volver (NO se redefinen).
+    Todo lo propio de este modulo lleva el prefijo .hist-.
+    Mobile-first: primero el layout de celular, luego desktop.
+    ===================================================================
+*/
+
+/* Contenedor de la linea de tiempo */
+.hist-timeline {
+    position: relative;
+    width: min(820px, 92%);
+    margin: 8px auto 60px;
+    padding: 10px 0 20px;
+}
+
+/* Linea central luminosa dorada.
+   En celular va pegada a la izquierda (centro en 22px). */
+.hist-timeline::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 22px;
+    width: 3px;
+    transform: translateX(-50%);
+    background: linear-gradient(
+        180deg,
+        rgba(255, 215, 0, 0) 0%,
+        rgba(255, 215, 0, 0.85) 12%,
+        rgba(255, 236, 139, 0.95) 50%,
+        rgba(255, 215, 0, 0.85) 88%,
+        rgba(255, 215, 0, 0) 100%
+    );
+    box-shadow: 0 0 14px rgba(255, 215, 0, 0.55),
+                0 0 30px rgba(255, 215, 0, 0.25);
+    border-radius: 3px;
+    pointer-events: none;
+}
+
+/* Cada hito. Mobile: todos apilados a la derecha de la linea. */
+.hist-item {
+    position: relative;
+    box-sizing: border-box;
+    width: 100%;
+    padding: 0 4px 0 58px;
+    margin-bottom: clamp(26px, 6vw, 40px);
+    text-align: left;
+    /* Estado inicial para la animacion de entrada */
+    opacity: 0;
+    transform: translateY(28px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+    will-change: opacity, transform;
+}
+.hist-item.hist-visible {
+    opacity: 1;
+    transform: none;
+}
+.hist-item:last-child {
+    margin-bottom: 10px;
+}
+
+/* Nodo con el icono, centrado sobre la linea */
+.hist-node {
+    position: absolute;
+    top: 2px;
+    left: 22px;
+    transform: translateX(-50%);
+    width: clamp(42px, 11vw, 50px);
+    height: clamp(42px, 11vw, 50px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: clamp(20px, 5.5vw, 25px);
+    line-height: 1;
+    border-radius: 50%;
+    background: radial-gradient(circle at 50% 40%, #2a1045 0%, #1a0a2e 70%, #12071f 100%);
+    border: 2px solid rgba(255, 215, 0, 0.6);
+    box-shadow: 0 0 14px rgba(255, 215, 0, 0.45),
+                0 0 28px rgba(255, 105, 180, 0.2),
+                inset 0 0 10px rgba(255, 215, 0, 0.12);
+    z-index: 3;
+}
+
+/* Tarjeta de vidrio con el contenido del hito */
+.hist-card {
+    position: relative;
+    background: rgba(10, 0, 20, 0.75);
+    border: 1.5px solid rgba(255, 215, 0, 0.35);
+    border-radius: 18px;
+    padding: clamp(14px, 4vw, 20px) clamp(15px, 4.5vw, 22px);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    box-shadow: 0 6px 26px rgba(0, 0, 0, 0.45),
+                0 0 26px rgba(255, 215, 0, 0.1);
+}
+
+/* Fecha bonita (numeros -> Playfair Display italica) */
+.hist-fecha {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: clamp(13px, 3.4vw, 16px);
+    letter-spacing: 0.4px;
+    color: #FFD700;
+    text-shadow: 0 0 14px rgba(255, 215, 0, 0.35);
+    margin-bottom: 4px;
+}
+
+/* Titulo del hito */
+.hist-titulo {
+    font-family: 'Dancing Script', cursive;
+    font-weight: 700;
+    font-size: clamp(21px, 5.6vw, 28px);
+    line-height: 1.15;
+    color: #FF9ECF;
+    text-shadow: 0 0 18px rgba(255, 105, 180, 0.4);
+    margin: 0 0 6px;
+}
+
+/* Texto del hito */
+.hist-texto {
+    font-family: 'Dancing Script', cursive;
+    font-size: clamp(16px, 4.2vw, 19px);
+    line-height: 1.5;
+    color: #f2e7cf;
+    margin: 0;
+}
+
+/* Boton que envuelve la miniatura de la foto */
+.hist-foto-btn {
+    display: inline-block;
+    margin-top: 12px;
+    padding: 0;
+    border: none;
+    background: transparent;
+    cursor: pointer;
+    line-height: 0;
+    border-radius: 12px;
+    transition: transform 0.35s ease;
+}
+.hist-foto-btn:focus-visible {
+    outline: 2px solid rgba(255, 215, 0, 0.8);
+    outline-offset: 3px;
+}
+.hist-foto {
+    width: clamp(150px, 60vw, 240px);
+    max-width: 100%;
+    height: auto;
+    display: block;
+    border-radius: 12px;
+    border: 2px solid rgba(255, 215, 0, 0.35);
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5),
+                0 0 22px rgba(255, 105, 180, 0.12);
+    transition: box-shadow 0.35s ease, border-color 0.35s ease;
+}
+.hist-foto-btn:hover,
+.hist-foto-btn:active {
+    transform: scale(1.04);
+}
+.hist-foto-btn:hover .hist-foto {
+    border-color: rgba(255, 215, 0, 0.7);
+    box-shadow: 0 6px 30px rgba(0, 0, 0, 0.55),
+                0 0 34px rgba(255, 215, 0, 0.3);
+}
+
+/* Mensaje cuando todavia no hay hitos */
+.hist-vacio {
+    font-family: 'Dancing Script', cursive;
+    font-size: clamp(17px, 4.5vw, 22px);
+    color: #FFEC8B;
+    text-align: center;
+    padding: 40px 24px 40px 58px;
+    text-shadow: 0 0 15px rgba(255, 236, 139, 0.4);
+}
+
+/* =========================================================
+   DESKTOP: la linea al centro y las tarjetas alternando
+   ========================================================= */
+@media (min-width: 720px) {
+    .hist-timeline::before {
+        left: 50%;
+    }
+
+    .hist-item {
+        width: 50%;
+        margin-bottom: clamp(30px, 4vw, 46px);
+    }
+
+    /* Lado izquierdo: pegado a la izquierda, texto hacia la linea */
+    .hist-left {
+        left: 0;
+        padding: 0 48px 0 4px;
+        text-align: right;
+    }
+    .hist-left .hist-node {
+        left: auto;
+        right: -25px;
+        transform: none;
+    }
+
+    /* Lado derecho: corrido a la mitad, texto hacia la linea */
+    .hist-right {
+        margin-left: 50%;
+        padding: 0 4px 0 48px;
+        text-align: left;
+    }
+    .hist-right .hist-node {
+        left: -25px;
+        transform: none;
+    }
+
+    /* La foto sigue la alineacion de su lado */
+    .hist-left .hist-foto-btn { margin-left: auto; }
+}
+
+/* Respeta la preferencia de menos movimiento */
+@media (prefers-reduced-motion: reduce) {
+    .hist-item {
+        transition: opacity 0.4s ease;
+        transform: none;
+    }
+}

@@ -1,0 +1,19 @@
+# === Basura del sistema operativo ===
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# === Python ===
+__pycache__/
+*.pyc
+*.pyo
+
+# === Editores ===
+.vscode/
+
+# === Logs ===
+*.log
+
+# OJO: NO se ignoran las fotos (Recuerdos/, momentos graciosos/),
+# ni Songs/, ni og-image.png, ni los iconos. Todos esos archivos
+# DEBEN viajar al repositorio para que la web funcione bien.

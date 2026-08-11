@@ -1,0 +1,197 @@
+/*
+    ===================================================================
+    MODULO: MOMENTOS GRACIOSOS  (prefijo .mom-)
+    ===================================================================
+    Mosaico jugueton de tarjetas tipo nota/polaroid, con leve rotacion
+    distinta por tarjeta y entrada escalonada. Colores calidos con
+    acentos rosa/dorado y un confeti sutil. Mobile-first y responsive.
+    Estructura de pantalla (.pantalla / .pantalla-header / etc.) vive en
+    css/modulos/_secciones.css; aca solo lo propio de este modulo.
+*/
+
+/* ---------- Confeti sutil en la cabecera ---------- */
+.mom-confeti {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+    z-index: 1;
+}
+.mom-confeti-pieza {
+    position: absolute;
+    top: -12px;
+    border-radius: 2px;
+    opacity: 0.75;
+    animation-name: momConfeti;
+    animation-timing-function: linear;
+    animation-iteration-count: infinite;
+    box-shadow: 0 0 8px currentColor;
+    will-change: transform, opacity;
+}
+@keyframes momConfeti {
+    0%   { transform: translateY(-12px) rotate(0deg);   opacity: 0; }
+    12%  { opacity: 0.8; }
+    100% { transform: translateY(150px) rotate(320deg); opacity: 0; }
+}
+
+/* ---------- Grilla de tarjetas ---------- */
+.mom-grid {
+    position: relative;
+    z-index: 2;
+    max-width: 980px;
+    margin: 8px auto 0;
+    padding: 18px clamp(14px, 5vw, 34px) 40px;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(clamp(150px, 44vw, 230px), 1fr));
+    gap: clamp(18px, 5vw, 30px);
+    align-items: start;
+    justify-items: center;
+}
+
+/* ---------- Tarjeta base (nota / polaroid) ---------- */
+.mom-card {
+    --rot: 0deg;
+    --delay: 0s;
+    width: 100%;
+    max-width: 260px;
+    box-sizing: border-box;
+    margin: 0;
+    padding: clamp(16px, 4.5vw, 24px) clamp(14px, 4vw, 20px) clamp(18px, 5vw, 26px);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 12px;
+    border: none;
+    border-radius: 14px;
+    font-family: inherit;
+    background:
+        linear-gradient(160deg, #fff9 0%, #fff0 40%),
+        linear-gradient(160deg, #fffdf3 0%, #fff2d8 55%, #ffe9d6 100%);
+    color: #5a3b1e;
+    box-shadow:
+        0 10px 24px rgba(0, 0, 0, 0.35),
+        0 0 0 1px rgba(255, 215, 0, 0.25) inset,
+        0 0 22px rgba(255, 105, 180, 0.12);
+    cursor: default;
+    opacity: 1;
+    transform: rotate(var(--rot));
+    animation: momPop 0.7s cubic-bezier(0.18, 0.9, 0.28, 1.3) backwards;
+    animation-delay: var(--delay);
+    transition: transform 0.35s ease, box-shadow 0.35s ease;
+}
+
+/* Cinta washi dorada/rosa arriba, para el toque "nota pegada". */
+.mom-card::before {
+    content: "";
+    position: absolute;
+    top: -11px;
+    left: 50%;
+    width: clamp(46px, 16vw, 72px);
+    height: 20px;
+    transform: translateX(-50%) rotate(-3deg);
+    background: linear-gradient(90deg,
+        rgba(255, 105, 180, 0.55),
+        rgba(255, 215, 0, 0.55));
+    border-radius: 3px;
+    box-shadow: 0 3px 8px rgba(0, 0, 0, 0.25);
+    opacity: 0.9;
+}
+.mom-card {
+    position: relative;
+}
+
+/* Reposo: aplica la rotacion propia de cada tarjeta. */
+@keyframes momPop {
+    0%   { opacity: 0; transform: translateY(34px) scale(0.82) rotate(0deg); }
+    60%  { opacity: 1; }
+    100% { opacity: 1; transform: translateY(0) scale(1) rotate(var(--rot)); }
+}
+
+/* Interaccion: se endereza y crece un poquito (funciona sin depender de hover). */
+.mom-card-foto:hover,
+.mom-card-foto:focus-visible {
+    transform: translateY(-4px) scale(1.05) rotate(0deg);
+    box-shadow:
+        0 16px 34px rgba(0, 0, 0, 0.42),
+        0 0 0 1px rgba(255, 215, 0, 0.5) inset,
+        0 0 34px rgba(255, 105, 180, 0.3);
+    outline: none;
+}
+.mom-card-foto:focus-visible {
+    outline: 3px solid rgba(255, 236, 139, 0.9);
+    outline-offset: 3px;
+}
+.mom-card-foto:active {
+    transform: translateY(-1px) scale(1.02) rotate(0deg);
+}
+
+/* ---------- Contenido de tarjeta ---------- */
+.mom-emoji {
+    font-size: clamp(42px, 12vw, 60px);
+    line-height: 1;
+    filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.25));
+    animation: momWobble 4.5s ease-in-out infinite;
+}
+@keyframes momWobble {
+    0%, 100% { transform: rotate(-6deg) scale(1); }
+    50%      { transform: rotate(6deg) scale(1.08); }
+}
+
+.mom-texto {
+    margin: 0;
+    font-family: 'Dancing Script', cursive;
+    font-size: clamp(17px, 4.6vw, 22px);
+    font-weight: 700;
+    line-height: 1.35;
+    color: #6b3f1c;
+}
+
+/* ---------- Tarjeta con foto ---------- */
+.mom-card-foto {
+    cursor: pointer;
+    padding-top: clamp(18px, 5vw, 26px);
+}
+.mom-foto-marco {
+    width: 100%;
+    padding: 8px 8px 0;
+    background: #fffef8;
+    border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2) inset;
+}
+.mom-foto {
+    display: block;
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    object-fit: cover;
+    border-radius: 6px;
+    background: #f3e2c7;
+}
+.mom-emoji-badge {
+    font-size: clamp(26px, 7vw, 34px);
+    line-height: 1;
+    margin-top: -2px;
+    filter: drop-shadow(0 3px 7px rgba(0, 0, 0, 0.25));
+}
+
+/* ---------- Estado vacio ---------- */
+.mom-vacio {
+    grid-column: 1 / -1;
+    text-align: center;
+    font-family: 'Dancing Script', cursive;
+    font-size: clamp(18px, 5vw, 26px);
+    color: #FFEC8B;
+    text-shadow: 0 0 18px rgba(255, 236, 139, 0.4);
+    padding: 40px 16px;
+}
+
+/* ---------- Respeto por "reduce motion" ---------- */
+@media (prefers-reduced-motion: reduce) {
+    .mom-card {
+        opacity: 1;
+        transform: rotate(var(--rot));
+        animation: none;
+    }
+    .mom-emoji { animation: none; }
+    .mom-confeti-pieza { animation: none; opacity: 0; }
+}
