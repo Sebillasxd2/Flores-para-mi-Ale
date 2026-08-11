@@ -14,6 +14,13 @@ __pycache__/
 # === Logs ===
 *.log
 
-# OJO: NO se ignoran las fotos (Recuerdos/, momentos graciosos/),
-# ni Songs/, ni og-image.png, ni los iconos. Todos esos archivos
-# DEBEN viajar al repositorio para que la web funcione bien.
+# === Material de trabajo que NO va al sitio ===
+# La carpeta con TODAS las fotos/videos originales (pesa mucho): es tu
+# respaldo local, no hace falta subirla. Al sitio solo van las versiones
+# livianas ya generadas en Recuerdos/web y Recuerdos/thumbs.
+Fotos/
+# Montajes de revisión que genero para que elijas (solo tuyos, no del sitio).
+_revision/
+
+# OJO: SÍ viajan al repositorio (los necesita la web):
+# Recuerdos/web/, Recuerdos/thumbs/, Songs/, og-image.png y los iconos.
